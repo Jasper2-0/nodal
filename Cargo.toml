@@ -1,0 +1,24 @@
+[package]
+name = "nodal"
+version = "0.1.0"
+edition = "2021"
+description = "Pure Rust node editor for imgui-rs"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Jasper2-0/nodal"
+keywords = ["imgui", "node-editor", "gui", "nodes"]
+categories = ["gui", "graphics"]
+
+[dependencies]
+dear-imgui-rs = "0.8"
+
+[dev-dependencies]
+# For tests and benchmarks
+criterion = "0.5"
+rand = "0.8"
+
+[features]
+default = []
+
+[[bench]]
+name = "performance"
+harness = false
