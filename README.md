@@ -194,11 +194,13 @@ Locations: `TopLeft`, `TopRight`, `BottomLeft`, `BottomRight`
 
 ## Examples
 
-Examples are available in the [CME repository](https://github.com/solar-nl/CME/tree/main/libs/nodal/examples):
+Example applications demonstrating nodal usage:
 
 - `simple.rs` - Basic two-node setup
 - `comprehensive/` - Full-featured demo with multiple node types
 - `stress_test/` - Performance testing with large graphs
+
+Note: Examples require additional windowing/rendering dependencies (winit, wgpu, dear-imgui-wgpu).
 
 ## License
 
