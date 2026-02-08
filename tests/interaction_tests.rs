@@ -16,7 +16,7 @@ mod hover_tests {
 
     #[test]
     fn hover_detects_node_under_mouse() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -35,12 +35,11 @@ mod hover_tests {
         assert_eq!(editor.state.hovered_node, Some(node1));
         assert!(editor.state.hovered_pin.is_none());
 
-        drop(ctx);
     }
 
     #[test]
     fn hover_detects_pin_with_priority_over_node() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -64,12 +63,11 @@ mod hover_tests {
         // Pin hover takes priority, so node should not be hovered
         assert!(editor.state.hovered_node.is_none());
 
-        drop(ctx);
     }
 
     #[test]
     fn hover_clears_when_mouse_moves_away() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -87,12 +85,11 @@ mod hover_tests {
         update_hover_state(&mut editor, [500.0, 500.0]);
         assert!(editor.state.hovered_node.is_none());
 
-        drop(ctx);
     }
 
     #[test]
     fn hover_respects_z_order() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -111,7 +108,6 @@ mod hover_tests {
         // node_order is checked in reverse, so node2 (last) should be found first
         assert_eq!(editor.state.hovered_node, Some(node2));
 
-        drop(ctx);
     }
 }
 
@@ -124,7 +120,7 @@ mod box_selection_tests {
 
     #[test]
     fn box_selection_starts_correctly() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         editor.state.begin_frame([0.0, 0.0], [800.0, 600.0]);
 
@@ -134,12 +130,11 @@ mod box_selection_tests {
         assert_eq!(editor.state.box_selection.start, [100.0, 100.0]);
         assert_eq!(editor.state.box_selection.current, [100.0, 100.0]);
 
-        drop(ctx);
     }
 
     #[test]
     fn box_selection_clears_selection_when_not_shift() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -154,12 +149,11 @@ mod box_selection_tests {
         // Selection should be cleared when not using multi-select
         assert!(editor.state.selected_nodes.is_empty());
 
-        drop(ctx);
     }
 
     #[test]
     fn box_selection_preserves_selection_with_shift() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -172,12 +166,11 @@ mod box_selection_tests {
         // Pre-selected nodes should be saved for additive selection
         assert!(editor.state.box_selection.pre_selected_nodes.contains(&node1));
 
-        drop(ctx);
     }
 
     #[test]
     fn box_selection_selects_intersecting_nodes() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -199,12 +192,11 @@ mod box_selection_tests {
         assert!(editor.state.selected_nodes.contains(&node1));
         assert!(!editor.state.selected_nodes.contains(&node2));
 
-        drop(ctx);
     }
 
     #[test]
     fn box_selection_ends_on_mouse_release() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         editor.state.begin_frame([0.0, 0.0], [800.0, 600.0]);
 
@@ -216,7 +208,6 @@ mod box_selection_tests {
 
         assert_eq!(editor.state.click_interaction, ClickInteraction::None);
 
-        drop(ctx);
     }
 }
 
@@ -229,7 +220,7 @@ mod drag_tests {
 
     #[test]
     fn node_drag_starts_correctly() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -244,12 +235,11 @@ mod drag_tests {
         assert_eq!(editor.state.dragging_node, Some(node1));
         assert!(editor.state.selected_nodes.contains(&node1));
 
-        drop(ctx);
     }
 
     #[test]
     fn node_drag_selects_clicked_node() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -269,12 +259,11 @@ mod drag_tests {
         assert!(!editor.state.selected_nodes.contains(&node1));
         assert!(editor.state.selected_nodes.contains(&node2));
 
-        drop(ctx);
     }
 
     #[test]
     fn node_drag_adds_to_selection_with_shift() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -294,12 +283,11 @@ mod drag_tests {
         assert!(editor.state.selected_nodes.contains(&node1));
         assert!(editor.state.selected_nodes.contains(&node2));
 
-        drop(ctx);
     }
 
     #[test]
     fn node_drag_moves_node() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -321,12 +309,11 @@ mod drag_tests {
         let new_origin = editor.state.nodes.get(&node1).map(|n| n.origin);
         assert_eq!(new_origin, Some([150.0, 150.0]));
 
-        drop(ctx);
     }
 
     #[test]
     fn node_drag_ends_on_mouse_release() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -344,7 +331,6 @@ mod drag_tests {
         assert_eq!(editor.state.click_interaction, ClickInteraction::None);
         assert!(editor.state.dragging_node.is_none());
 
-        drop(ctx);
     }
 }
 
@@ -357,7 +343,7 @@ mod link_creation_tests {
 
     #[test]
     fn link_creation_starts_from_output_pin() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -373,12 +359,11 @@ mod link_creation_tests {
         assert_eq!(editor.state.link_creation.start_pin_id, Some(output1.into()));
         assert!(editor.state.link_creation.start_pin_is_output);
 
-        drop(ctx);
     }
 
     #[test]
     fn link_creation_starts_from_input_pin() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -394,12 +379,11 @@ mod link_creation_tests {
         assert_eq!(editor.state.link_creation.start_pin_id, Some(input1.into()));
         assert!(!editor.state.link_creation.start_pin_is_output);
 
-        drop(ctx);
     }
 
     #[test]
     fn link_started_event_is_set() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -413,7 +397,6 @@ mod link_creation_tests {
 
         assert_eq!(editor.state.link_started, Some(output1.into()));
 
-        drop(ctx);
     }
 }
 
@@ -426,7 +409,7 @@ mod state_tests {
 
     #[test]
     fn click_interaction_transitions() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         editor.state.begin_frame([0.0, 0.0], [800.0, 600.0]);
 
@@ -441,7 +424,6 @@ mod state_tests {
         handle_box_selection(&mut editor, [100.0, 100.0], false);
         assert_eq!(editor.state.click_interaction, ClickInteraction::None);
 
-        drop(ctx);
     }
 }
 
@@ -455,7 +437,7 @@ mod helper_line_tests {
 
     #[test]
     fn helper_lines_start_empty() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         editor.state.begin_frame([0.0, 0.0], [800.0, 600.0]);
 
@@ -464,7 +446,6 @@ mod helper_line_tests {
         assert!(editor.state.helper_lines.horizontal_types.is_empty());
         assert!(editor.state.helper_lines.vertical_types.is_empty());
 
-        drop(ctx);
     }
 
     #[test]
@@ -480,7 +461,7 @@ mod helper_line_tests {
 
     #[test]
     fn helper_line_state_clears_correctly() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         // Set some values
         editor.state.helper_lines.horizontal.push(100.0);
@@ -496,6 +477,5 @@ mod helper_line_tests {
         assert!(editor.state.helper_lines.horizontal_types.is_empty());
         assert!(editor.state.helper_lines.vertical_types.is_empty());
 
-        drop(ctx);
     }
 }

@@ -69,7 +69,7 @@ mod roundtrip_tests {
 
     #[test]
     fn save_produces_valid_ini_format() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -83,24 +83,22 @@ mod roundtrip_tests {
         assert!(ini.contains("[Nodes]"));
         assert!(ini.contains("Count="));
 
-        drop(ctx);
     }
 
     #[test]
     fn load_handles_empty_ini() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         let result = editor.load_from_ini_string("");
 
         // Should return true (parsing succeeded, just nothing to apply)
         assert!(result);
 
-        drop(ctx);
     }
 
     #[test]
     fn load_handles_minimal_ini() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         let ini = "[Editor]\nPanning=0,0\n[Nodes]\nCount=0\n";
         let result = editor.load_from_ini_string(ini);
@@ -109,12 +107,11 @@ mod roundtrip_tests {
         assert!((editor.state.panning[0] - 0.0).abs() < 0.001);
         assert!((editor.state.panning[1] - 0.0).abs() < 0.001);
 
-        drop(ctx);
     }
 
     #[test]
     fn load_ignores_malformed_lines() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         // Set initial panning
         editor.state.panning = [100.0, 100.0];
@@ -134,12 +131,11 @@ mod roundtrip_tests {
         assert!((editor.state.panning[0] - 50.0).abs() < 0.001);
         assert!((editor.state.panning[1] - 75.0).abs() < 0.001);
 
-        drop(ctx);
     }
 
     #[test]
     fn multiple_save_load_cycles_preserve_data() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -159,7 +155,6 @@ mod roundtrip_tests {
         assert!((editor.state.panning[0] - 789.0).abs() < 0.001);
         assert!((editor.state.panning[1] - 321.0).abs() < 0.001);
 
-        drop(ctx);
     }
 
     #[test]
@@ -219,7 +214,7 @@ mod format_tests {
 
     #[test]
     fn save_includes_all_nodes() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         // Add multiple nodes
@@ -238,12 +233,11 @@ mod format_tests {
             assert!(ini.contains(&format!("Node_{}=", node_id.get())));
         }
 
-        drop(ctx);
     }
 
     #[test]
     fn load_creates_missing_nodes() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
 
         // Load INI that references nodes not in state
         let ini = "[Editor]\n\
@@ -270,6 +264,5 @@ mod format_tests {
         assert!((pos888[0] - 300.0).abs() < 0.001);
         assert!((pos888[1] - 400.0).abs() < 0.001);
 
-        drop(ctx);
     }
 }

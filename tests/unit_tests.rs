@@ -154,7 +154,7 @@ mod state_tests {
 
     #[test]
     fn begin_frame_clears_per_frame_state() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
 
         let node1 = gen.next_node();
@@ -182,12 +182,11 @@ mod state_tests {
         assert!(editor.state.created_link.is_none());
         assert!(!editor.state.copy_requested);
 
-        drop(ctx); // Keep ctx alive
     }
 
     #[test]
     fn begin_frame_preserves_persistent_state() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
         let node1 = gen.next_node();
 
@@ -204,7 +203,6 @@ mod state_tests {
         assert!(editor.state.selected_nodes.contains(&node1));
         assert!(editor.state.nodes.contains_key(&node1));
 
-        drop(ctx);
     }
 
     #[test]
@@ -377,7 +375,7 @@ mod selection_tests {
 
     #[test]
     fn selecting_node_adds_to_selection() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
         let node1 = gen.next_node();
 
@@ -389,12 +387,11 @@ mod selection_tests {
 
         assert!(editor.state.selected_nodes.contains(&node1));
 
-        drop(ctx);
     }
 
     #[test]
     fn clear_selection_removes_all() {
-        let (ctx, mut editor) = common::create_test_context();
+        let (_ctx, mut editor) = common::create_test_context();
         let mut gen = editor.new_identifier_generator();
         let node1 = gen.next_node();
         let node2 = gen.next_node();
@@ -410,6 +407,5 @@ mod selection_tests {
         assert!(editor.state.selected_nodes.is_empty());
         assert!(editor.state.selected_links.is_empty());
 
-        drop(ctx);
     }
 }
